@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta Lemon Joy</title>
+<meta name="claude:search" content="Tarjeta de felices fiestas de Lemon Joy Events: un sobre amarillo con sello del limón sobre fondo azul marino que se abre al tocar el sello y deja ver la tarjeta con el mensaje. Tarjeta navideña animada, sobre que se abre, saludo de fin de año.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#001735;--lemon:#F6EF85}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--navy);color:#fff;font-family:Poppins,Arial,sans-serif;overflow:hidden;display:grid;place-items:center}
+#wrap{width:600px;height:560px;position:relative}
+#stage{position:absolute;left:0;top:0;width:600px;height:560px;overflow:hidden;background:var(--navy);transform-origin:0 0}
+#stage>*{position:absolute}
+#lights{left:0;top:0}
+#label{left:0;width:600px;top:118px;text-align:center}
+#label b{display:block;font-size:34px;font-weight:600;line-height:1.1}
+#label span{display:block;margin-top:8px;font-size:18px;color:var(--lemon)}
+#shadow{left:150px;top:512px;width:300px;height:26px;border-radius:50%;background:rgba(0,0,0,.35)}
+#env{left:120px;top:290px;width:360px;height:230px;perspective:900px}
+#env>*{position:absolute}
+#back{z-index:0;inset:0;background:#E2D85E;border-radius:6px}
+#pocket{z-index:2;left:0;top:-400px;width:360px;height:630px;overflow:hidden}
+#card{position:absolute;left:22px;width:316px;height:300px;background:#fff;border-radius:10px;padding:24px 22px;text-align:center;color:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#card b{display:grid;place-items:center;width:54px;height:54px;margin:0 auto;border-radius:50%;background:var(--navy)}
+#card img{width:36px;margin-top:-3px}
+#card h1{font-size:40px;line-height:1.05;font-weight:700;margin-top:8px}
+#card i{display:block;width:40px;height:3px;background:var(--lemon);margin:12px auto}
+#card p{font-size:19px;line-height:1.4;color:#2E2E2E}
+#card small{display:block;margin-top:10px;font-size:17px;font-weight:600}
+#front{z-index:3;left:0;top:0;width:360px;height:230px}
+#flap{left:0;top:0;width:360px;height:140px;transform-origin:50% 0;transform-style:preserve-3d}
+#flap>*{position:absolute;inset:0;backface-visibility:hidden}
+#fi{background:#D9CF55;clip-path:polygon(0 0,100% 0,50% 100%);transform:rotateX(180deg)}
+#fsh{z-index:3;left:0;top:0;width:360px;height:150px}
+#seal{left:261px;top:388px;width:78px;height:78px}
+#seal button{all:unset;cursor:pointer;position:absolute;inset:0;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 3px #001735,inset 0 0 0 5px var(--lemon),0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center}
+#seal button:focus-visible{outline:3px solid #001735;outline-offset:4px}
+#seal img{width:50px;margin-top:-4px}
+#ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--lemon);pointer-events:none}
+#conf{left:0;top:0;width:600px;height:560px;pointer-events:none}
+#conf i{position:absolute;left:0;top:0;width:7px;height:11px;border-radius:1px}
+#hint{position:fixed;left:0;right:0;bottom:22px;text-align:center;font-size:15px;color:var(--lemon);transition:opacity .4s}
+#again{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font:600 15px Poppins,Arial,sans-serif;background:var(--lemon);color:var(--navy);border:0;border-radius:24px;padding:0 22px;height:44px;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility .4s}
+#again.on{opacity:1;visibility:visible;pointer-events:auto}
+#again:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gif #hint,.gif #again{display:none}
+.gif{display:block}
+@media (prefers-reduced-motion:reduce){#hint,#again{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+  <svg id="lights" width="600" height="140" viewBox="0 0 600 140" aria-hidden="true"></svg>
+  <svg id="stars" width="600" height="560" viewBox="0 0 600 560" aria-hidden="true" style="left:0;top:0"></svg>
+  <div id="label"><b>Un detalle para ti</b><span>De parte de todo el equipo de Lemon Joy</span></div>
+  <div id="shadow"></div>
+  <div id="env">
+    <div id="back"></div>
+    <div id="pocket">
+      <div id="card">
+        <b><img src="img/limon.png" alt=""></b>
+        <h1>Felices fiestas</h1>
+        <i></i>
+        <p>Gracias por un año lleno de momentos para recordar.</p>
+        <small>Equipo Lemon Joy</small>
+      </div>
+    </div>
+    <svg id="front" viewBox="0 0 360 230" aria-hidden="true">
+      <polygon points="0,0 0,230 172,124" fill="#F2EA78"/>
+      <polygon points="360,0 360,230 188,124" fill="#F2EA78"/>
+      <polygon points="0,230 360,230 180,110" fill="#F6EF85"/>
+      <polyline points="0,230 180,110 360,230" fill="none" stroke="#E2D85E" stroke-width="1.5"/>
+    </svg>
+    <svg id="fsh" viewBox="0 0 360 150" aria-hidden="true"><polygon points="0,2 180,148 360,2 360,0 0,0" fill="#001735" opacity=".16"/></svg>
+    <div id="flap"><svg id="fo" viewBox="0 0 360 140" aria-hidden="true"><polygon points="1,1 359,1 180,139" fill="#EEE472" stroke="#D3C94C" stroke-width="2" stroke-linejoin="round"/></svg><div id="fi"></div></div>
+  </div>
+  <div id="seal"><span id="ring"></span><button id="sealBtn" aria-label="Abrir la tarjeta"><img src="img/limon.png" alt=""></button></div>
+  <div id="conf"></div>
+</div>
+</div>
+<p id="hint">Toca el sello para abrir</p>
+<button id="again">Ver otra vez</button>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const gif = location.hash === '#gif';
+if (gif) document.body.classList.add('gif');
+
+// luces: guirnalda curva con bombillos
+const bez = (s, a, b, c) => (1 - s) ** 2 * a + 2 * (1 - s) * s * b + s ** 2 * c;
+let L = '<path d="M-10 26 Q300 118 610 26" fill="none" stroke="#3a5378" stroke-width="2"/>';
+for (let k = 0; k < 13; k++) {
+  const s = 0.04 + k * 0.0767, x = bez(s, -10, 300, 610), y = bez(s, 26, 118, 26);
+  L += `<rect x="${x - 3}" y="${y}" width="6" height="6" fill="#3a5378"/><ellipse cx="${x}" cy="${y + 13}" rx="6.5" ry="8.5" fill="${k % 2 ? '#ffffff' : '#F6EF85'}"/>`;
+}
+$('lights').innerHTML = L;
+const st = [[70, 180, 7], [528, 170, 9], [96, 330, 5], [512, 318, 6], [44, 450, 8], [560, 470, 6], [250, 236, 4], [372, 232, 5]];
+$('stars').innerHTML = st.map(([x, y, r]) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#F6EF85" opacity=".55"/>`).join('');
+
+// confeti determinista
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const cols = ['#F6EF85', '#ffffff', '#FFE45C', '#F6EF85', '#d8e6ff'];
+const C = Array.from({length: 46}, (_, k) => {
+  const a = (-160 + rnd() * 140) * Math.PI / 180, v = 260 + rnd() * 300;
+  return {vx: Math.cos(a) * v, vy: Math.sin(a) * v, r0: rnd() * 360, vr: (rnd() - .5) * 900, c: cols[k % cols.length], w: 5 + rnd() * 4};
+});
+$('conf').innerHTML = C.map(c => `<i style="background:${c.c};width:${c.w}px"></i>`).join('');
+const bits = [...$('conf').children];
+
+const clamp = x => Math.max(0, Math.min(1, x));
+const io = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const back = x => { const c = 1.5; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const END = 7;
+
+// estado de la escena en el segundo t
+function render(t, pulse = t) {
+  const bob = t < 1.2 ? Math.sin(t * Math.PI * 2 / 1.6) * 3 : 0;
+  $('env').style.transform = `translateY(${bob}px)`;
+  const p = (pulse % 1.2) / 1.2;
+  $('ring').style.transform = `scale(${1 + p * .8})`;
+  $('ring').style.opacity = t < 1.2 ? (.7 * (1 - p)).toFixed(3) : 0;
+  const s = seg(t, 1.2, 1.6);
+  $('seal').style.transform = `translateY(${bob}px) scale(${1 + s * .25})`;
+  $('seal').style.opacity = 1 - s;
+  $('seal').style.visibility = s >= 1 ? 'hidden' : 'visible';
+  const f = io(seg(t, 1.5, 2.2)), ang = f * 180;
+  $('flap').style.transform = `rotateX(${ang}deg)`;
+  $('flap').style.zIndex = ang > 90 ? 1 : 4;
+  $('fsh').style.opacity = 1 - seg(t, 1.5, 1.7);
+  $('label').style.opacity = 1 - seg(t, 1.6, 2.1);
+  const r = back(seg(t, 2.1, 3.1));
+  $('card').style.top = (414 - r * 244) + 'px';
+  const tc = t - 2.55;
+  bits.forEach((el, k) => {
+    const c = C[k];
+    if (tc <= 0) { el.style.opacity = 0; return; }
+    const x = 300 + c.vx * tc, y = 300 + c.vy * tc + 450 * tc * tc;
+    el.style.opacity = y > 580 ? 0 : 1;
+    el.style.transform = `translate(${x}px,${y}px) rotate(${c.r0 + c.vr * tc}deg)`;
+  });
+}
+window.render = render;
+window.END = END;
+
+if (gif) {
+  render(0);
+} else {
+  const fit = () => {
+    // clientWidth/Height: en celular innerWidth se estira al ancho del contenido (600) y la escena no se escala
+    const de = document.documentElement, k = Math.min(de.clientWidth / 600, (de.clientHeight - 70) / 560, 1.5);
+    $('wrap').style.width = 600 * k + 'px';
+    $('wrap').style.height = 560 * k + 'px';
+    $('stage').style.transform = `scale(${k})`;
+  };
+  fit();
+  addEventListener('resize', fit);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = null, playing = false;
+  const idle = ts => { if (!playing) { render(0, still ? 0 : ts / 1000); if (!still) requestAnimationFrame(idle); } };
+  requestAnimationFrame(idle);
+  const play = ts => {
+    if (t0 === null) t0 = ts;
+    const t = (ts - t0) / 1000;
+    render(Math.min(t, END));
+    if (t < 4.6) requestAnimationFrame(play); else $('again').classList.add('on');
+  };
+  const open = () => {
+    if (playing) return;
+    playing = true;
+    $('hint').style.opacity = 0;
+    if (still) { render(END); $('again').classList.add('on'); return; }
+    t0 = null; requestAnimationFrame(play);
+  };
+  $('sealBtn').addEventListener('click', open);
+  $('stage').addEventListener('click', open);
+  $('again').addEventListener('click', e => {
+    e.stopPropagation();
+    $('again').classList.remove('on');
+    $('hint').style.opacity = 1;
+    playing = false; render(0); requestAnimationFrame(idle);
+    $('sealBtn').focus({preventScroll: true});
+  });
+}
+}
+</script>
+</body>
+</html>
