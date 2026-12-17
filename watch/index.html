@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Private Holiday Toast — Lemonjoy Events</title>
+<meta name="description" content="An exclusive, non-transferable invitation — just for you. Lemonjoy Events · Holiday Edition.">
+<meta property="og:title" content="A Private Holiday Toast — Exclusively For You">
+<meta property="og:description" content="You're cordially invited to pause, raise a glass, and celebrate the most important guest of the year: you.">
+<meta property="og:image" content="poster.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#22318D;--blue:#3C66A8;--lemon:#FFDC55;--cream:#F5EBD9;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:radial-gradient(120% 90% at 50% 0%,#2d44ad 0%,var(--navy) 55%,#18235f 100%);color:var(--cream);
+       font-family:'Poppins',Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100%;padding:20px 16px 28px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  header img{width:34px;height:34px;display:block}
+  header span{font-size:11.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lemon)}
+  .stage{position:relative;width:min(100%,calc((100vh - 190px)*0.53),420px);aspect-ratio:720/1358;border-radius:18px;overflow:hidden;
+         box-shadow:0 22px 60px rgba(4,10,50,.55);background:var(--blue)}
+  video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+  .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:12%;
+        border:0;background:linear-gradient(to top,rgba(20,30,90,.55),rgba(20,30,90,0) 45%);cursor:pointer;color:#fff;font:inherit;transition:opacity .3s}
+  .play .btn{width:74px;height:74px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .play .btn svg{width:30px;height:30px;margin-left:4px;fill:var(--navy)}
+  .play .lbl{font-size:13px;font-weight:600;letter-spacing:.4px;text-align:center}
+  .play .lbl small{display:block;font-weight:400;opacity:.85;font-size:11.5px;margin-top:2px}
+  .stage.playing .play{opacity:0;pointer-events:none}
+  .tools{display:flex;gap:10px;margin-top:14px}
+  .tools button{background:transparent;color:var(--cream);border:1px solid rgba(245,235,217,.4);border-radius:999px;padding:8px 16px;font:600 12px 'Poppins',Arial,sans-serif;cursor:pointer}
+  .tools button:hover{border-color:var(--lemon);color:var(--lemon)}
+  footer{margin-top:18px;text-align:center;font-size:12.5px;line-height:1.7;color:#FFF4D8}
+  footer b{display:block;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--lemon);font-weight:600}
+  footer a{color:var(--lemon);font-weight:600;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (prefers-reduced-motion:reduce){.play{transition:none}}
+</style>
+</head>
+<body>
+  <header><img src="logo.png" alt="Lemonjoy"><span>Lemonjoy Events · Holiday Edition</span></header>
+
+  <div class="stage" id="stage">
+    <video id="v" src="lemonjoy-holiday-card.mp4" poster="poster.jpg" playsinline preload="auto"
+           aria-label="Animated invitation: yellow ribbons untie, an envelope opens and a holiday message appears. Full text: You're cordially invited to pause, raise a glass, and celebrate the most important guest of the year: you."></video>
+    <button class="play" id="play" aria-label="Play the invitation with sound">
+      <span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+      <span class="lbl">Tap to open<small>Sound on 🔊</small></span>
+    </button>
+  </div>
+
+  <div class="tools">
+    <button id="replay" type="button">↻ Replay</button>
+    <button id="mute" type="button">🔊 Sound on</button>
+  </div>
+
+  <footer>
+    <b>Lemonjoy Events</b>
+    We build love between people and brands.<br>
+    <a href="https://www.instagram.com/lemonjoyevents/">@lemonjoyevents</a> &nbsp;·&nbsp; <a href="https://lemonjoyevents.com/">lemonjoyevents.com</a>
+  </footer>
+
+<script>
+(function(){
+  var v=document.getElementById('v'),st=document.getElementById('stage'),pl=document.getElementById('play'),
+      rp=document.getElementById('replay'),mu=document.getElementById('mute');
+  function setMute(){mu.textContent=v.muted?'🔇 Sound off':'🔊 Sound on';}
+  function start(){
+    st.classList.add('playing');v.currentTime=0;v.muted=false;
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){v.muted=true;v.play();setMute();});
+    setMute();
+  }
+  pl.addEventListener('click',start);
+  rp.addEventListener('click',start);
+  mu.addEventListener('click',function(){v.muted=!v.muted;setMute();});
+  v.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}});
+})();
+</script>
+</body>
+</html>
