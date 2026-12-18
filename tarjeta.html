@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta Lemonjoy</title>
+<meta name="claude:search" content="Tarjeta de felices fiestas de Lemonjoy Events: una tarjeta azul plegada con el sello del limón lj que, al tocarlo, suena, levanta la tapa y muestra el mensaje con lluvia de rodajas de limón. En español con botón a inglés. Tarjeta navideña interactiva, saludo de fin de año.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#22318D;--blue:#3C71F4;--lemon:#FFDC55;--cream:#FFF4D8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--blue);font-family:Poppins,Arial,sans-serif;overflow:hidden;display:grid;place-items:center}
+#wrap{width:600px;height:640px;position:relative}
+#stage{position:absolute;left:0;top:0;width:600px;height:640px;overflow:hidden;background:var(--blue);transform-origin:0 0}
+#stage>*{position:absolute}
+#deco{left:0;top:0}
+#shadow{left:150px;top:540px;width:300px;height:24px;border-radius:50%;background:#2B5BD8}
+#card{left:130px;top:105px;width:340px;height:430px;perspective:1100px;z-index:2}
+#inner{position:absolute;inset:0;background:var(--cream);border-radius:18px;box-shadow:inset 0 0 0 3px var(--lemon);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 24px;color:var(--navy)}
+#il{width:70px}
+#it{font:700 42px/1.02 Poppins,Arial,sans-serif;margin:12px 0}
+#ip{font:400 19px/1.4 Poppins,Arial,sans-serif;color:#2a3470}
+#ipl{margin-top:14px;background:var(--lemon);border-radius:16px;padding:9px 14px;font:600 17px/1.32 Poppins,Arial,sans-serif}
+#is{margin-top:14px;font:600 17px/1.2 Poppins,Arial,sans-serif}
+#cover{position:absolute;inset:0;background:var(--navy);border-radius:18px;transform-origin:50% 0;backface-visibility:hidden}
+#cover i{position:absolute;inset:12px;border:2px solid rgba(255,220,85,.55);border-radius:10px}
+#ct{position:absolute;left:0;right:0;top:52px;padding:0 24px;font:600 29px/1.15 Poppins,Arial,sans-serif;color:var(--cream);text-align:center}
+#cs{position:absolute;left:0;right:0;top:134px;padding:0 24px;font:400 15px/1.3 Poppins,Arial,sans-serif;color:var(--lemon);text-align:center}
+#ssh{left:244px;top:448px;width:112px;height:16px;border-radius:50%;background:rgba(10,16,60,.45);z-index:2}
+#seal{left:234px;top:322px;width:132px;height:132px;z-index:3}
+#seal button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;border-radius:46%}
+#seal button:focus-visible{outline:3px solid #fff;outline-offset:6px}
+#seal img{width:132px;display:block}
+#ring{position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--lemon);pointer-events:none}
+#conf{left:0;top:0;width:600px;height:640px;pointer-events:none;z-index:4}
+#conf>*{position:absolute;left:0;top:0}
+.ui{position:fixed;left:14px;top:14px;display:flex;gap:8px;z-index:5}
+.ui button,#again{font:600 14px Poppins,Arial,sans-serif;border:0;border-radius:22px;height:40px;padding:0 16px;cursor:pointer}
+.ui button{background:rgba(255,255,255,.18);color:#fff}
+.ui button b{font-weight:600;opacity:.55}
+.ui button b.on{opacity:1}
+.ui button:focus-visible,#again:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#hint{position:fixed;left:0;right:0;bottom:24px;text-align:center;font-size:15px;font-weight:600;color:#fff;transition:opacity .4s}
+#again{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--lemon);color:var(--navy);height:44px;padding:0 22px;opacity:0;visibility:hidden;transition:opacity .4s}
+#again.on{opacity:1;visibility:visible}
+.gif{display:block}
+.gif .ui,.gif #hint,.gif #again{display:none}
+@media (prefers-reduced-motion:reduce){#hint,#again{transition:none}}
+</style>
+</head>
+<body>
+<div class="ui">
+  <button id="lang" aria-label="Idioma / Language"><b data-l="es" class="on">ES</b> · <b data-l="en">EN</b></button>
+  <button id="snd" aria-pressed="true"></button>
+</div>
+<div id="wrap">
+<div id="stage">
+  <svg id="deco" width="600" height="640" viewBox="0 0 600 640" aria-hidden="true"></svg>
+  <div id="shadow"></div>
+  <div id="card">
+    <div id="inner">
+      <img id="il" src="img/limon_lj.png" alt="">
+      <h1 id="it" data-t="title"></h1>
+      <p id="ip" data-t="text"></p>
+      <p id="ipl" data-t="wish"></p>
+      <p id="is" data-t="sign"></p>
+    </div>
+    <div id="cover"><i></i><p id="ct" data-t="cover"></p><p id="cs" data-t="from"></p></div>
+  </div>
+  <div id="ssh"></div>
+  <div id="seal"><span id="ring"></span><button id="sealBtn"><img src="img/limon_lj.png" alt=""></button></div>
+  <div id="conf"></div>
+</div>
+</div>
+<p id="hint" data-t="hint"></p>
+<button id="again" data-t="again"></button>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const gif = location.hash === '#gif';
+if (gif) document.body.classList.add('gif');
+
+const T = {
+  es: {cover: 'Un detalle para ti', from: 'De parte de todo el equipo Lemonjoy', title: '¡Felices fiestas!',
+       text: 'Gracias por un año lleno de momentos para recordar.', wish: 'Que el 2027 llegue con más razones para celebrar.',
+       sign: 'Equipo Lemonjoy', hint: 'Toca el sello para abrir', again: 'Ver otra vez', on: 'Sonido: sí', off: 'Sonido: no', seal: 'Abrir la tarjeta'},
+  en: {cover: 'A little something for you', from: 'From the whole Lemonjoy team', title: 'Happy holidays!',
+       text: 'Thank you for a year full of moments to remember.', wish: 'May 2027 bring even more reasons to celebrate.',
+       sign: 'The Lemonjoy team', hint: 'Tap the seal to open', again: 'See it again', on: 'Sound: on', off: 'Sound: off', seal: 'Open the card'}
+};
+let lang = 'es', soundOn = true;
+const paint = () => {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[lang][el.dataset.t]; });
+  document.querySelectorAll('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  $('snd').textContent = soundOn ? T[lang].on : T[lang].off;
+  $('snd').setAttribute('aria-pressed', soundOn);
+  $('sealBtn').setAttribute('aria-label', T[lang].seal);
+};
+paint();
+
+// rodaja de limon (decoracion y confeti)
+const slice = s => `<svg viewBox="-10 -10 20 20" width="${s}" height="${s}"><circle r="9.6" fill="#FFDC55"/><circle r="7.3" fill="#FFF4D8"/><g stroke="#FFDC55" stroke-width="1.7"><line x1="0" y1="-7.3" x2="0" y2="7.3"/><line x1="-6.3" y1="-3.65" x2="6.3" y2="3.65"/><line x1="-6.3" y1="3.65" x2="6.3" y2="-3.65"/></g></svg>`;
+const star = (x, y, r, c) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="${c}"/>`;
+let D = '<circle cx="70" cy="70" r="170" fill="#4A7CF5"/><circle cx="560" cy="600" r="150" fill="#4A7CF5"/><circle cx="585" cy="150" r="95" fill="#3567EE"/>';
+D += [[46, 300, 9, '#FFF4D8'], [560, 260, 11, '#FFDC55'], [96, 600, 8, '#FFDC55'], [520, 470, 7, '#FFF4D8'], [300, 50, 8, '#FFDC55'], [178, 64, 5, '#FFF4D8'], [430, 590, 6, '#FFF4D8']].map(s => star(...s)).join('');
+D += [[24, 520, 40, 20], [522, 34, 34, -15], [64, 150, 22, 30], [545, 380, 26, 10]].map(([x, y, s, r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${slice(s).replace('<svg', '<svg x="0" y="0"')}</g>`).join('');
+$('deco').innerHTML = D;
+
+// confeti determinista: rodajas y papelitos
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const cols = ['#FFDC55', '#FFF4D8', '#ffffff', '#22318D'];
+const C = Array.from({length: 44}, (_, k) => {
+  const a = (-165 + rnd() * 150) * Math.PI / 180, v = 280 + rnd() * 330;
+  return {vx: Math.cos(a) * v, vy: Math.sin(a) * v, r0: rnd() * 360, vr: (rnd() - .5) * 700, lim: k % 3 === 0, c: cols[k % cols.length], s: 14 + rnd() * 10};
+});
+$('conf').innerHTML = C.map(c => c.lim ? slice(c.s) : `<i style="width:${6 + c.s / 4}px;height:11px;border-radius:2px;background:${c.c}"></i>`).join('');
+const bits = [...$('conf').children];
+
+const clamp = x => Math.max(0, Math.min(1, x));
+const io = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const back = x => { const c = 1.6; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const END = 8, OPEN = 1.25;
+const show = (el, k, dy = 14) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+
+function render(t, pulse = t) {
+  const fl = t < 1.3 ? Math.sin(t * Math.PI * 2 / 1.8) * 4 : 0;
+  $('card').style.transform = `translateY(${fl}px)`;
+  const p = (pulse % 1.3) / 1.3;
+  $('ring').style.transform = `scale(${1 + p * .45})`;
+  $('ring').style.opacity = t < 1.3 ? (.75 * (1 - p)).toFixed(3) : 0;
+  const a = seg(t, 1.3, 1.45), b = seg(t, 1.45, 1.75);
+  $('seal').style.transform = `translateY(${fl}px) scale(${(1 + .15 * a) * (1 - b)}) rotate(${-25 * b}deg)`;
+  $('seal').style.opacity = 1 - seg(t, 1.66, 1.75);
+  $('seal').style.visibility = b >= 1 ? 'hidden' : 'visible';
+  $('ssh').style.opacity = 1 - seg(t, 1.3, 1.6);
+  const c = io(seg(t, 1.6, 2.4));
+  $('cover').style.transform = `rotateX(${-92 * c}deg)`;
+  $('cover').style.opacity = 1 - seg(t, 2.15, 2.45);
+  $('cover').style.visibility = t >= 2.45 ? 'hidden' : 'visible';
+  const l = seg(t, 2.25, 2.75);
+  $('il').style.transform = `scale(${back(l)})`;
+  $('il').style.opacity = clamp(l * 3);
+  show($('it'), io(seg(t, 2.45, 2.95)));
+  show($('ip'), io(seg(t, 2.7, 3.2)));
+  show($('ipl'), io(seg(t, 2.9, 3.4)));
+  show($('is'), io(seg(t, 3.1, 3.6)));
+  const tc = t - 2.35;
+  bits.forEach((el, k) => {
+    const q = C[k];
+    if (tc <= 0) { el.style.opacity = 0; return; }
+    const x = 300 + q.vx * tc - q.s / 2, y = 250 + q.vy * tc + 480 * tc * tc;
+    el.style.opacity = y > 660 ? 0 : 1;
+    el.style.transform = `translate(${x}px,${y}px) rotate(${q.r0 + q.vr * tc}deg)`;
+  });
+}
+window.render = render;
+window.END = END;
+window.SIZE = [600, 640];
+
+// campanita sintetizada (sin archivos de audio)
+let ac = null;
+function chime() {
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const now = ac.currentTime + .02;
+    [1046.5, 1318.5, 1568, 2093].forEach((f, i) => {
+      const t0 = now + i * .09;
+      [[1, .12, 1.4], [2.76, .03, .5]].forEach(([m, peak, dur]) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f * m;
+        g.gain.setValueAtTime(.0001, t0);
+        g.gain.exponentialRampToValueAtTime(peak, t0 + .012);
+        g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+        o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .05);
+      });
+    });
+  } catch (e) {}
+}
+
+if (gif) {
+  render(0);
+} else {
+  const fit = () => {
+    const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+    const k = Math.min(w / 600, (h - 130) / 640, 1.5);
+    $('wrap').style.width = 600 * k + 'px';
+    $('wrap').style.height = 640 * k + 'px';
+    $('stage').style.transform = `scale(${k})`;
+  };
+  fit();
+  addEventListener('resize', fit);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = null, playing = false;
+  const idle = ts => { if (!playing) { render(0, still ? 0 : ts / 1000); requestAnimationFrame(idle); } };
+  requestAnimationFrame(idle);
+  const play = ts => {
+    if (t0 === null) t0 = ts;
+    const t = OPEN + (ts - t0) / 1000;
+    render(Math.min(t, END));
+    if (t < 4.4) requestAnimationFrame(play); else $('again').classList.add('on');
+  };
+  const open = () => {
+    if (playing) return;
+    playing = true;
+    chime();
+    $('hint').style.opacity = 0;
+    if (still) { render(END); $('again').classList.add('on'); return; }
+    t0 = null; requestAnimationFrame(play);
+  };
+  $('sealBtn').addEventListener('click', open);
+  $('stage').addEventListener('click', open);
+  $('again').addEventListener('click', e => {
+    e.stopPropagation();
+    $('again').classList.remove('on');
+    $('hint').style.opacity = 1;
+    playing = false; render(0); requestAnimationFrame(idle);
+    $('sealBtn').focus();
+  });
+  $('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; paint(); });
+  $('snd').addEventListener('click', () => { soundOn = !soundOn; paint(); });
+}
+}
+</script>
+</body>
+</html>
